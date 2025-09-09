@@ -23,14 +23,14 @@ After the services are created, you need to add the secret environment variables
 #### For superjoin-backend service:
 1. **Click on "superjoin-backend"** service in dashboard
 2. **Go to "Environment"** tab
-3. **Add these environment variables**:
-   - `MONGO_DB_URL` = `mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS`
-   - `MONGODB_URI` = `mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS`
-   - `GOOGLE_API_KEY` = `AIzaSyBcAwm2APnl4vWQw6ro8LiXtPbnCJsUmkI`
-   - `HUGGINGFACE_API_KEY` = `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`
-   - `DEEPSEEK_API_KEY` = `sk-306a2c692bca4cd4b5921b41a4a1d961`
-   - `SUPABASE_URL` = `https://nlzrbiizpgplukaauvgx.supabase.co`
-   - `SUPABASE_SERVICE_ROLE_KEY` = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senJiaWl6cGdwbHVrYWF1dmd4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzMzNjE3NCwiZXhwIjoyMDcyOTEyMTc0fQ.jbMTzJCKca1jfy6kmzDe3Wg5aXT9WQO3ai7kfSRrISU`
+3. **Add these environment variables** (I'll provide you the actual values separately):
+   - `MONGO_DB_URL` = [Your MongoDB Atlas connection string]
+   - `MONGODB_URI` = [Same as MONGO_DB_URL]
+   - `GOOGLE_API_KEY` = [Your Google/Gemini API key]
+   - `HUGGINGFACE_API_KEY` = [Your HuggingFace API token]
+   - `DEEPSEEK_API_KEY` = [Your DeepSeek API key]
+   - `SUPABASE_URL` = [Your Supabase project URL]
+   - `SUPABASE_SERVICE_ROLE_KEY` = [Your Supabase service role key]
 
 #### For superjoin-file-worker service:
 1. **Click on "superjoin-file-worker"** service in dashboard
