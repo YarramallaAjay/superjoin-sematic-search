@@ -1,11 +1,11 @@
 # Render.com deployment configuration
+# Environment variables must be set manually in Render dashboard
 services:
   # Backend API Server
   - type: web
     name: superjoin-backend
     env: node
     plan: starter
-    repo: https://github.com/YarramallaAjay/superjoin-semantic-search
     buildCommand: cd apps/backend && npm ci && npm run build
     startCommand: cd apps/backend && npm start
     envVars:
@@ -13,25 +13,10 @@ services:
         value: production
       - key: PORT
         value: 3001
-      - key: MONGO_DB_URL
-        value: mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS
-      - key: MONGODB_URI
-        value: mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS
-      - key: GOOGLE_API_KEY
-        value: AIzaSyBcAwm2APnl4vWQw6ro8LiXtPbnCJsUmkI
-      - key: HUGGINGFACE_API_KEY
-        value: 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
-      - key: DEEPSEEK_API_KEY
-        value: sk-306a2c692bca4cd4b5921b41a4a1d961
-      - key: SUPABASE_URL
-        value: https://nlzrbiizpgplukaauvgx.supabase.co
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senJiaWl6cGdwbHVrYWF1dmd4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzMzNjE3NCwiZXhwIjoyMDcyOTEyMTc0fQ.jbMTzJCKca1jfy6kmzDe3Wg5aXT9WQO3ai7kfSRrISU
-      - key: REDIS_URL
-        fromService:
-          name: superjoin-redis
-          type: redis
-          property: connectionString
+      # Add these manually in Render dashboard:
+      # MONGO_DB_URL, MONGODB_URI, GOOGLE_API_KEY, 
+      # HUGGINGFACE_API_KEY, DEEPSEEK_API_KEY,
+      # SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
   # Redis for Job Queue
   - type: redis
@@ -44,7 +29,6 @@ services:
     name: superjoin-file-worker
     env: node
     plan: starter
-    repo: https://github.com/YarramallaAjay/superjoin-semantic-search
     buildCommand: cd apps/backend && npm ci && npm run build
     startCommand: cd apps/backend && npm run worker:start
     scaling:
@@ -55,22 +39,7 @@ services:
         value: production
       - key: WORKER_PORT
         value: 3003
-      - key: MONGO_DB_URL
-        value: mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS
-      - key: MONGODB_URI
-        value: mongodb+srv://ajay_db_owner:Mongo_SpaaS@cluster0.eedbshd.mongodb.net/SpaaS
-      - key: GOOGLE_API_KEY
-        value: AIzaSyBcAwm2APnl4vWQw6ro8LiXtPbnCJsUmkI
-      - key: HUGGINGFACE_API_KEY
-        value: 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
-      - key: DEEPSEEK_API_KEY
-        value: sk-306a2c692bca4cd4b5921b41a4a1d961
-      - key: SUPABASE_URL
-        value: https://nlzrbiizpgplukaauvgx.supabase.co
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5senJiaWl6cGdwbHVrYWF1dmd4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NzMzNjE3NCwiZXhwIjoyMDcyOTEyMTc0fQ.jbMTzJCKca1jfy6kmzDe3Wg5aXT9WQO3ai7kfSRrISU
-      - key: REDIS_URL
-        fromService:
-          name: superjoin-redis
-          type: redis
-          property: connectionString
+      # Add these manually in Render dashboard:
+      # MONGO_DB_URL, MONGODB_URI, GOOGLE_API_KEY,
+      # HUGGINGFACE_API_KEY, DEEPSEEK_API_KEY,
+      # SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
