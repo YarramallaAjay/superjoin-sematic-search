@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": false,
+    "outDir": "dist",
+    "esModuleInterop": true,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@superjoin/database": ["../../packages/database/src"],
+      "@superjoin/llm-config": ["../../packages/llm-config/src"]
+    }
+  },
+  "include": ["src/**/*", "../../packages/database/src/**/*", "../../packages/llm-config/src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
