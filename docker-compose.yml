@@ -1,0 +1,79 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: superjoin-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ajay_db_owner
+      MONGO_INITDB_ROOT_PASSWORD: Mongo_SpaaS
+      MONGO_INITDB_DATABASE: SpaaS
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - superjoin-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: superjoin-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      MONGO_DB_URL: ${MONGO_DB_URL:-mongodb://ajay_db_owner:Mongo_SpaaS@mongodb:27017/SpaaS?authSource=admin}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+    ports:
+      - "3002:3001"
+    volumes:
+      - ./apps/backend:/app/apps/backend
+      - ./packages:/app/packages
+      - /app/apps/backend/node_modules
+      - /app/packages/database/node_modules
+      - /app/packages/llm-config/node_modules
+    depends_on:
+      - mongodb
+    networks:
+      - superjoin-network
+    command: npm run dev
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/ui/Dockerfile
+    container_name: superjoin-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:3002
+      BACKEND_URL: http://backend:3001
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+    ports:
+      - "5000:3000"
+    volumes:
+      - ./apps/ui:/app/apps/ui
+      - ./packages:/app/packages
+      - /app/apps/ui/node_modules
+      - /app/packages/database/node_modules
+      - /app/packages/llm-config/node_modules
+      - /app/apps/ui/.next:/app/apps/ui/.next
+    depends_on:
+      - backend
+    networks:
+      - superjoin-network
+    command: npm run dev
+
+volumes:
+  mongodb_data:
+
+networks:
+  superjoin-network:
+    driver: bridge
